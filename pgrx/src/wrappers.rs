@@ -39,3 +39,16 @@ pub fn rust_regtypein<T>() -> pg_sys::Oid {
     let type_name = &type_name[idx..];
     regtypein(type_name)
 }
+
+/// A safe wrapper for Postgres' `pstrdup` function, which duplicates a C string
+/// into the current memory context.
+///
+/// ## Safety
+///
+/// This function is unsafe because it's possible to misuse the returned `*mut c_char`
+/// pointer, leading to memory errors. The caller is responsible for ensuring that the
+/// pointer is used correctly.
+pub fn pgrx_strdup(s: &str) -> *mut std::os::raw::c_char {
+    let cstring = std::ffi::CString::new(s).unwrap();
+    unsafe { pg_sys::pstrdup(cstring.as_ptr()) }
+}

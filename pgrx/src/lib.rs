@@ -62,6 +62,8 @@ pub mod misc;
 pub mod namespace;
 pub mod nodes;
 pub mod nullable;
+#[cfg(feature = "pg18")]
+pub mod oauth;
 pub mod pg_catalog;
 pub mod pgbox;
 pub mod rel;

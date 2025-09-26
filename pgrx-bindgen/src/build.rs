@@ -913,6 +913,11 @@ fn add_allowlists<'a>(
         bind = bind.allowlist_file(format!("{}.*", regex::escape(pg_target_include)))
     }
     bind.allowlist_item("PGERROR").allowlist_item("SIG.*")
+        .allowlist_type("ValidatorModuleState")
+        .allowlist_type("ValidatorModuleResult")
+        .allowlist_type("ValidatorStartupCB")
+        .allowlist_type("ValidatorValidateCB")
+        .allowlist_type("ValidatorShutdownCB")
 }
 
 fn add_derives(bind: bindgen::Builder) -> bindgen::Builder {

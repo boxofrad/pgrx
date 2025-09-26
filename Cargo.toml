@@ -37,6 +37,7 @@ exclude = [
     "pgrx-examples/errors",
     "pgrx-examples/hooks",
     "pgrx-examples/nostd",
+    "pgrx-examples/oauth-validator",
     "pgrx-examples/numeric",
     "pgrx-examples/pgtrybuilder",
     "pgrx-examples/operators",

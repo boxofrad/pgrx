@@ -1,0 +1,5 @@
+comment = 'oauth-validator: Created by pgrx'
+default_version = '@CARGO_VERSION@'
+module_pathname = '$libdir/oauth-validator'
+relocatable = false
+superuser = false
